@@ -2,41 +2,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Open Source Web Project</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f5ff;
-      text-align: center;
-      padding: 60px 20px;
-    }
-    .card {
-      background: white;
-      padding: 35px;
-      border-radius: 16px;
-      max-width: 500px;
-      margin: auto;
-      box-shadow: 0 5px 20px #0001;
-    }
-    button {
-      background: #2563eb;
-      color: white;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An open-source developer hub for learning, building and contributing.">
+<title>Open Source Developer Hub</title>
+
+<style>
+:root {
+  --bg: #f5f7ff;
+  --card: #ffffff;
+  --text: #172033;
+  --primary: #4f46e5;
+  --muted: #64748b;
+}
+
+body.dark {
+  --bg: #101827;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: .3s;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: var(--card);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+section {
+  padding: 45px 8%;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.card {
+  background: var(--card);
+  padding: 28px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #0000000c;
+  text-align: left;
+}
+
+.card p { color: var(--muted); line-height: 1.6; }
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+}
+
+@media(max-width:600px) {
+  nav { padding: 18px; }
+  nav a { margin-left: 8px; font-size: 13px; }
+  .hero { padding: 60px 20px; }
+}
+</style>
 </head>
+
 <body>
-  <div class="card">
-    <h1>Welcome! 👋</h1>
-    <p>Welcome to our Open Source Web Project.</p>
-    <button onclick="alert('Thank you for visiting!')">
-      Get Started
-    </button>
+
+<nav>
+  <div class="logo">OpenDev Hub</div>
+  <div>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <button onclick="toggleTheme()">☀ / ☾</button>
   </div>
+</nav>
+
+<header class="hero">
+  <h1>Build. Learn. Contribute.</h1>
+  <p>
+    Welcome to Open Source Developer Hub.
+    Discover resources, learn web development
+    and contribute to open-source projects.
+  </p>
+  <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+    Explore Project
+  </button>
+</header>
+
+<section id="features">
+  <h2>Explore Our Features</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>💻 Learn Development</h3>
+      <p>Explore HTML, CSS and JavaScript resources.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌍 Open Source</h3>
+      <p>Discover how open-source collaboration works.</p>
+    </div>
+
+    <div class="card">
+      <h3>🤝 Contribute</h3>
+      <p>Improve projects through meaningful contributions.</p>
+    </div>
+
+    <div class="card">
+      <h3>📚 Documentation</h3>
+      <p>Read project guides and development resources.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About This Project</h2>
+  <p>
+    We are building a beginner-friendly platform
+    to encourage learning and open-source collaboration.
+  </p>
+  <p>
+    <a href="https://github.com/DemotestCodex/open-source-web-project">
+      View our GitHub Repository
+    </a>
+  </p>
+</section>
+
+<footer>
+  <p>Open Source Developer Hub</p>
+  <p>Built with HTML, CSS and JavaScript.</p>
+</footer>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
 </body>
 </html>
